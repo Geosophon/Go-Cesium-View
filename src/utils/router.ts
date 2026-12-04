@@ -175,18 +175,15 @@ export const goHome = () => {
 }
 
 /**
- * * 判断是否登录（现阶段是有 login 数据即可）
+ * * 判断是否登录。只认本地保存的用户名，不保存密码。
+ * * 旧版 AES 密文（字符串）一律视为未登录。
  * @return boolean
  */
 export const loginCheck = () => {
   try {
     const info = getLocalStorage(StorageEnum.GO_LOGIN_INFO_STORE)
-    if (!info) return false
-    const decodeInfo = cryptoDecode(info)
-    if (decodeInfo) {
-      return true
-    }
-    return false
+    if (!info || typeof info === 'string') return false
+    return Boolean(info.username)
   } catch (error) {
     return false
   }
