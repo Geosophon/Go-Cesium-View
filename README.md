@@ -65,9 +65,6 @@ pnpm dev
 # 4. 编译
 pnpm run build
 ```
-## 联系我
-- QQ： 1264710065
-- 微信：trampjwl
 
 ## 主页：
 ![快捷主页](readme/go-view-indexpage.jpg)
