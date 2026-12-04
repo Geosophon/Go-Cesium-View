@@ -56,7 +56,7 @@ export const option = {
   mapOptions: {
     pitch: 60,
     skyColor: '#53A9DE',
-    amapKey: '',
+    amapKey: import.meta.env.VITE_AMAP_KEY || '',
     amapStyleKey: ThemeEnum.DARK,
     amapStyleKeyCustom: '',
     amapLon: 116.397428,

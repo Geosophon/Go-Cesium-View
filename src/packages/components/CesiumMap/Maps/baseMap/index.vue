@@ -49,8 +49,10 @@ onMounted(() => {
 });
 
 const initMap = ()=>{
-  Cesium.Ion.defaultAccessToken =
-      "";
+  const ionToken = import.meta.env.VITE_CESIUM_ION_TOKEN
+  if (ionToken) {
+    Cesium.Ion.defaultAccessToken = ionToken
+  }
   viewer = new Cesium.Viewer(cesiumContainer.value, {});
   initSetting();
 }
